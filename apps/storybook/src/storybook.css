@@ -24,3 +24,11 @@ body {
   max-height: var(--nl-size-320);
   overflow-y: auto;
 }
+
+/*
+ * Welcome page (getting-started/Welcome.mdx): Space-12xl above each section heading. The doubled class
+ * outranks Storybook's own docs heading rule without !important.
+ */
+.sbdocs .nl-welcome.nl-welcome h2:not(.sb-unstyled) {
+  margin-top: var(--nl-space-12xl);
+}
