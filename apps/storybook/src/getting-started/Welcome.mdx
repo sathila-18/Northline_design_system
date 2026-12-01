@@ -1,7 +1,121 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
+{/* The public GitHub repo, read from `git remote get-url origin` at build time by main.ts (never written here). */}
+
+export const repo = __NL_REPO_URL__;
+
 <Meta title="Getting started/Welcome" />
+
+<div className="nl-welcome">
 
 # Northline design system
 
-Welcome text coming soon.
+Northline is a design system for a loyalty platform that car brands use for their owners. Owners earn points when they service their car, buy accessories or come to brand events, and spend them on driving experiences, merchandise and partner offers. The screens here are the admin side, where a brand's loyalty team manages members, rewards, tiers and events.
+
+One platform serves three brands. Northline, Garnet and Voltic are made-up car brands that share every component. Use the toolbar at the top to switch brand, and to switch between light and dark.
+
+> Northline is a demo. It rebuilds the process behind a design system I made for a real product that I can't show. The brands, people and numbers are all invented. The way it was built is the same.
+
+## What's in here
+
+- **Foundations.** Colours, type, spacing, radius, shadows, motion, icons and chart colours. Everything comes from tokens.
+- **Components.** 64 components. Each has an Overview page with live examples, the code and a props table.
+- **Pages.** 8 reference screens, from Login to the Dashboard, linked through the side nav. They show the components working together. They aren't a finished product.
+
+## For developers
+
+Northline is three packages.
+
+- `@northline/tokens` holds the CSS variables for every brand and theme.
+- `@northline/ui` holds the React components.
+- `@northline/ui/charts` holds the charts, built on Recharts. It's separate, so you only load Recharts if you use it.
+
+The packages aren't published to npm. To try them, clone the repo. `apps/nextjs-check` is a small working Next.js app that uses them.
+
+**Set up**
+
+Import the styles once, then set the brand and theme on the `html` element.
+
+```tsx
+import '@northline/ui/index.css';
+```
+
+```html
+<html lang="en" data-brand="northline" data-theme="light"></html>
+```
+
+**Use a component**
+
+```tsx
+import { NlButton, NlTextField } from '@northline/ui';
+
+export function AddMember() {
+  return (
+    <form>
+      <NlTextField label="Member name" />
+      <NlButton type="submit">Add member</NlButton>
+    </form>
+  );
+}
+```
+
+**Next.js**
+
+The components keep their `'use client'` line in the build, so you can use them in App Router pages and server components without wrapping them. Put the style imports in `app/layout.tsx`.
+
+```tsx
+import type { ReactNode } from 'react';
+import '@northline/ui/index.css';
+
+export const metadata = { title: 'Northline Next.js check' };
+
+// Brand and theme are set only on <html> (CLAUDE.md "React and Next.js").
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" data-brand="northline" data-theme="light">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+**Tailwind**
+
+The Tailwind theme only has Northline tokens, and every utility starts with `nl:`. It won't clash with your own Tailwind setup.
+
+```tsx
+<div className="nl:bg-primary nl:text-primary nl:p-xl">…</div>
+```
+
+Use tokens for every colour, size and space. Hard-coded values fail the lint check.
+
+## For designers
+
+- **Check every state.** Each component has stories for its variants and states. Switch brand and theme from the toolbar before you sign anything off.
+- **See every token.** The Foundations pages show each token, its value in each brand and theme, and where it's meant to be used.
+- **Read the spec.** Each Overview page links to the component's spec in DESIGN.md, with its anatomy, states, tokens and the decisions behind it.
+- **Add a brand.** A new brand needs its own colour scale and one alias mode. The components don't change.
+
+## For product managers and other teams
+
+- **Click through the pages.** Start at Login and use the side nav. Most pages have stories for loading, empty and error states, so you can see those before they're built.
+- **Link a story in a ticket.** Everyone looks at the same thing, in the same state.
+- **Preview a client's brand.** Switch brands to see the product in a new client's colours.
+- **Start a new project.** Reuse the tokens and components, add the new brand, and build only the pages.
+
+## For AI agents
+
+The repo is written for AI coding tools as well as people.
+
+- **DESIGN.md is the spec.** Tokens, every component's anatomy and states, and the decisions behind them.
+- **CLAUDE.md holds the working rules.** Plan first, build one thing at a time, never guess a measurement, use tokens only.
+- **AGENTS.md** points other tools, such as Cursor or Copilot, to the same two files.
+- **Stories are working examples.** An agent can copy them as a starting point.
+
+Before you ask an agent to build a screen, point it at DESIGN.md and CLAUDE.md. Tell it to use `@northline/ui` components and `nl:` utilities only, and never hard-coded values.
+
+## Links
+
+- <a href={repo}>GitHub repository</a>
+
+</div>
